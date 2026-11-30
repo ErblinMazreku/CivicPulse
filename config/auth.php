@@ -101,6 +101,12 @@ return [
         ],
     ],
 
+    'verification' => [
+        'code_expire' => 10,
+        'code_max_attempts' => 5,
+        'code_resend_cooldown' => 60,
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Password Confirmation Timeout
