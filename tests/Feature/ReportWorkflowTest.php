@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\ReportCategory;
 use App\Enums\ReportStatus;
+use App\Models\Municipality;
 use App\Models\Report;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -14,22 +15,30 @@ class ReportWorkflowTest extends TestCase
 
     public function test_report_form_lists_civic_issue_categories(): void
     {
+        Municipality::factory()->create(['name' => 'Prizren']);
+
         $response = $this->get(route('reports.create'));
 
         $response->assertOk()
             ->assertSee('Gropë në rrugë')
             ->assertSee('Siguria në trafik')
+            ->assertSee('Prizren')
             ->assertSee('id="report-map"', false)
-            ->assertSee('id="use-current-location"', false);
+            ->assertSee('id="use-current-location"', false)
+            ->assertSee('data-mobile-navigation-dock', false)
+            ->assertDontSee('data-nav-toggle', false);
     }
 
     public function test_citizen_can_submit_and_view_a_report(): void
     {
+        $municipality = Municipality::factory()->create(['name' => 'Prizren']);
+
         $response = $this->post(route('reports.store'), [
             'category' => ReportCategory::Pothole->value,
             'title' => 'Gropë pranë shkollës',
             'description' => 'Rruga është dëmtuar dhe rrezikon këmbësorët çdo ditë.',
             'address' => 'Rruga e Dëshmorëve, Prishtinë',
+            'municipality_id' => $municipality->id,
             'latitude' => '42.6629',
             'longitude' => '21.1655',
         ]);
@@ -40,11 +49,15 @@ class ReportWorkflowTest extends TestCase
             ->assertSessionHas('status', 'Raportimi u dërgua me sukses.');
         $this->assertSame(ReportCategory::Pothole, $report->category);
         $this->assertSame(ReportStatus::Submitted, $report->status);
+        $this->assertSame($municipality->id, $report->municipality_id);
 
         $this->get(route('reports.show', $report))
             ->assertOk()
             ->assertSee('Gropë pranë shkollës')
             ->assertSee('Rruga e Dëshmorëve, Prishtinë')
+            ->assertSee('Prizren')
+            ->assertSee('data-toast-type="success"', false)
+            ->assertSee('Raportimi u dërgua me sukses.')
             ->assertSee('id="report-location-map"', false)
             ->assertSee('marker=42.6629000,21.1655000', false);
     }
@@ -69,12 +82,14 @@ class ReportWorkflowTest extends TestCase
             'title' => 'Gropë pranë shkollës',
             'description' => 'Rruga është dëmtuar dhe rrezikon këmbësorët çdo ditë.',
             'address' => 'Rruga e Dëshmorëve, Prishtinë',
+            'municipality_id' => 999,
             'latitude' => '42.6629',
         ]);
 
         $response->assertRedirect(route('reports.create'))
             ->assertSessionHasErrors([
                 'category' => 'Kategoria e zgjedhur nuk është e vlefshme.',
+                'municipality_id' => __('reports.validation.municipality_exists'),
                 'longitude' => 'Plotësoni të dy koordinatat ose lërini bosh.',
             ]);
         $this->assertDatabaseCount('reports', 0);

@@ -10,6 +10,8 @@ return [
         'open_reports' => 'Open reports',
         'in_progress_reports' => 'In progress',
         'resolved_reports' => 'Resolved',
+        'categories_title' => 'Reports by category',
+        'categories_intro' => 'A breakdown of reports assigned to your municipality.',
     ],
     'reports' => [
         'title' => 'Municipality reports',

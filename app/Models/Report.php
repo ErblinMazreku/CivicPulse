@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-#[Fillable(['category', 'title', 'description', 'address', 'latitude', 'longitude'])]
+#[Fillable(['category', 'title', 'description', 'address', 'municipality_id', 'latitude', 'longitude'])]
 class Report extends Model
 {
     /** @use HasFactory<ReportFactory> */

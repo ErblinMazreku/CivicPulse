@@ -49,6 +49,7 @@ return [
         'members' => 'Anëtarë aktivë',
         'volunteers' => 'Vullnetarë aktivë',
         'service_areas' => 'Komuna shërbimi',
+        'pending_members' => 'Aplikime në pritje',
         'profile' => 'Përditëso profilin',
         'manage_members' => 'Menaxho anëtarët',
         'campaigns' => 'Fushatat dhe detyrat',

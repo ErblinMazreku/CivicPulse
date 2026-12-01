@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\OrganizationStatus;
 use App\Enums\ReportStatus;
 use App\Enums\UserRole;
 use App\Enums\VolunteerProfileStatus;
 use App\Http\Controllers\Controller;
+use App\Models\Organization;
 use App\Models\Report;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
@@ -59,6 +61,10 @@ class DashboardController extends Controller
         return view('admin.dashboard', [
             'metrics' => [
                 'users' => User::query()->count(),
+                'organizations' => Organization::query()->count(),
+                'pending_applications' => Organization::query()
+                    ->where('status', OrganizationStatus::Pending->value)
+                    ->count(),
                 'volunteers' => User::query()
                     ->where('is_active', true)
                     ->where(function (Builder $query): void {

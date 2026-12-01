@@ -7,7 +7,7 @@
         <a href="{{ route('organizations.campaigns.show', [$organization, $campaign]) }}" class="text-sm font-semibold text-[#3d755e] hover:text-[#17483d]">&larr; {{ $campaign->title }}</a>
         <div class="mt-3 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-[#6c9b7b]">{{ $task->status->label() }} · {{ $campaign->municipality->name }}</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#6c9b7b]">{{ $task->status->label() }} · {{ $campaign->municipality->localizedName() }}</p>
                 <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#173c35]">{{ $task->title }}</h1>
                 <p class="mt-3 max-w-3xl whitespace-pre-line leading-7 text-[#66756e]">{{ $task->description }}</p>
                 <p class="mt-3 text-sm text-[#718078]">{{ $task->starts_at->setTimezone(\App\Models\VolunteerTask::TIMEZONE)->format('d.m.Y H:i') }} – {{ $task->ends_at->setTimezone(\App\Models\VolunteerTask::TIMEZONE)->format('d.m.Y H:i') }}</p>

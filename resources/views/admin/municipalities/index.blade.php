@@ -30,7 +30,7 @@
             <tbody class="divide-y divide-[#edf0eb]">
                 @forelse ($municipalities as $municipality)
                     <tr>
-                        <th class="px-5 py-4 font-semibold text-[#23463b]" scope="row">{{ $municipality->name }}</th>
+                        <th class="px-5 py-4 font-semibold text-[#23463b]" scope="row">{{ $municipality->localizedName() }}</th>
                         <td class="px-5 py-4 text-[#52635d]">{{ number_format($municipality->users_count) }}</td>
                         <td class="px-5 py-4 text-[#52635d]">{{ number_format($municipality->reports_count) }}</td>
                         <td class="px-5 py-4 text-[#718078]">{{ $municipality->created_at->format('d.m.Y') }}</td>

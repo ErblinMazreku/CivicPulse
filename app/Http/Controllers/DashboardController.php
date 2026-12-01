@@ -17,6 +17,10 @@ class DashboardController extends Controller
             return to_route('municipality.dashboard');
         }
 
+        if ($user->hasRole(UserRole::SuperAdmin)) {
+            return to_route('admin.dashboard');
+        }
+
         return view('dashboard', [
             'user' => $user,
             'roleLabel' => $user->role->label(),

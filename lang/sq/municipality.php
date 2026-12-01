@@ -10,6 +10,8 @@ return [
         'open_reports' => 'Raportime të hapura',
         'in_progress_reports' => 'Në proces',
         'resolved_reports' => 'Të zgjidhura',
+        'categories_title' => 'Raportimet sipas kategorisë',
+        'categories_intro' => 'Ndarja e raportimeve që i janë caktuar komunës sate.',
     ],
     'reports' => [
         'title' => 'Raportimet e komunës',

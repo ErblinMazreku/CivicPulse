@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\UserRole;
+use App\Models\Municipality;
 use App\Models\User;
 use App\Notifications\EmailVerificationNotification;
 use App\Notifications\PasswordResetNotification;
@@ -32,10 +33,35 @@ class AuthenticationWorkflowTest extends TestCase
             ->assertDontSee('name="role"', false);
     }
 
+    public function test_registration_form_shows_municipalities_in_the_selected_locale(): void
+    {
+        Municipality::factory()->create([
+            'name' => 'Prishtinë',
+            'name_en' => 'Pristina',
+        ]);
+        $this->withSession(['locale' => 'en'])
+            ->get(route('register'))
+            ->assertOk()
+            ->assertSee('name="municipality_id"', false)
+            ->assertSee('Pristina');
+    }
+
     public function test_guest_can_open_the_login_form(): void
     {
         $this->get(route('login'))->assertOk()
             ->assertSee(__('auth.login.title'));
+    }
+
+    public function test_local_demo_super_admin_credentials_are_not_rendered_in_testing_environment(): void
+    {
+        Config::set('services.civicpulse_demo_admin.email', 'demo-admin@example.test');
+        Config::set('services.civicpulse_demo_admin.password', 'local-demo-password');
+
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertDontSee('demo-admin@example.test')
+            ->assertDontSee('local-demo-password')
+            ->assertDontSee('data-fill-demo-login', false);
     }
 
     public function test_guest_can_open_the_password_recovery_form(): void
@@ -91,6 +117,24 @@ class AuthenticationWorkflowTest extends TestCase
 
         $this->assertNotNull($user->fresh()->email_verified_at);
         $this->assertDatabaseMissing('email_verification_codes', ['user_id' => $user->getKey()]);
+    }
+
+    public function test_registration_can_save_a_selected_municipality(): void
+    {
+        Notification::fake();
+        $municipality = Municipality::factory()->create(['name' => 'Prizren']);
+
+        $this->post(route('register.store'), [
+            'name' => 'Arta Qytetare',
+            'email' => 'arta@example.test',
+            'municipality_id' => $municipality->id,
+            'password' => 'CivicPulse!Password2026',
+            'password_confirmation' => 'CivicPulse!Password2026',
+        ])->assertRedirect(route('verification.notice'));
+
+        $user = User::query()->where('email', 'arta@example.test')->sole();
+
+        $this->assertSame($municipality->id, $user->municipality_id);
     }
 
     public function test_registration_keeps_the_user_signed_in_when_email_delivery_fails(): void
@@ -167,6 +211,17 @@ class AuthenticationWorkflowTest extends TestCase
 
         $response->assertRedirect(route('dashboard'));
         $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_super_admin_dashboard_redirects_to_administration(): void
+    {
+        $admin = User::factory()->create([
+            'role' => UserRole::SuperAdmin,
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('dashboard'))
+            ->assertRedirectToRoute('admin.dashboard');
     }
 
     public function test_invalid_credentials_do_not_authenticate_the_user(): void

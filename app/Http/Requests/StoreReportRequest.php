@@ -29,6 +29,7 @@ class StoreReportRequest extends FormRequest
             'title' => ['required', 'string', 'max:180'],
             'description' => ['required', 'string', 'min:20', 'max:5000'],
             'address' => ['required', 'string', 'max:255'],
+            'municipality_id' => ['nullable', 'integer', 'exists:municipalities,id'],
             'latitude' => ['nullable', 'numeric', 'between:-90,90', 'required_with:longitude'],
             'longitude' => ['nullable', 'numeric', 'between:-180,180', 'required_with:latitude'],
         ];
@@ -51,6 +52,7 @@ class StoreReportRequest extends FormRequest
             'description.max' => __('Përshkrimi nuk mund të ketë më shumë se 5000 karaktere.'),
             'address.required' => __('Shkruani vendndodhjen e problemit.'),
             'address.max' => __('Vendndodhja nuk mund të ketë më shumë se 255 karaktere.'),
+            'municipality_id.exists' => __('reports.validation.municipality_exists'),
             'latitude.numeric' => __('Gjerësia gjeografike duhet të jetë numër.'),
             'latitude.between' => __('Gjerësia gjeografike duhet të jetë mes -90 dhe 90.'),
             'latitude.required_with' => __('Plotësoni të dy koordinatat ose lërini bosh.'),

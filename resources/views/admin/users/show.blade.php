@@ -22,7 +22,7 @@
         @if ($user->municipality)
             <div>
                 <p class="text-xs font-semibold uppercase tracking-wide text-[#718078]">{{ __('admin.users.municipality') }}</p>
-                <p class="mt-2 font-semibold text-[#355b4c]">{{ $user->municipality->name }}</p>
+                <p class="mt-2 font-semibold text-[#355b4c]">{{ $user->municipality->localizedName() }}</p>
             </div>
         @endif
         <div>
@@ -61,7 +61,7 @@
                         <select name="municipality_id" class="rounded-xl border-[#dce4da] text-sm focus:border-[#4c8069] focus:ring-[#4c8069]">
                             <option value="">{{ __('admin.users.select_municipality') }}</option>
                             @foreach ($municipalities as $municipality)
-                                <option value="{{ $municipality->id }}" @selected((string) old('municipality_id', $user->municipality_id) === (string) $municipality->id)>{{ $municipality->name }}</option>
+                                <option value="{{ $municipality->id }}" @selected((string) old('municipality_id', $user->municipality_id) === (string) $municipality->id)>{{ $municipality->localizedName() }}</option>
                             @endforeach
                         </select>
                     </label>

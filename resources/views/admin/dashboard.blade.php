@@ -14,6 +14,8 @@
     @php
         $metricLabels = [
             'users' => __('admin.dashboard.total_users'),
+            'organizations' => __('admin.dashboard.total_organizations'),
+            'pending_applications' => __('admin.dashboard.pending_applications'),
             'volunteers' => __('admin.dashboard.active_volunteers'),
             'reports' => __('admin.dashboard.total_reports'),
             'open_reports' => __('admin.dashboard.open_reports'),
@@ -21,11 +23,11 @@
         ];
     @endphp
 
-    <section class="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="{{ __('admin.title') }}">
+    <section class="cp-stagger mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="{{ __('admin.title') }}">
         @foreach ($metricLabels as $key => $label)
             <article class="rounded-3xl border border-[#e1e7df] bg-white p-6 shadow-sm">
                 <p class="text-sm font-medium text-[#718078]">{{ $label }}</p>
-                <p class="mt-3 text-3xl font-semibold tracking-tight text-[#173c35]">{{ number_format($metrics[$key]) }}</p>
+                <p class="mt-3 text-3xl font-semibold tracking-tight text-[#173c35]" data-count-up="{{ $metrics[$key] }}">{{ number_format($metrics[$key]) }}</p>
             </article>
         @endforeach
     </section>

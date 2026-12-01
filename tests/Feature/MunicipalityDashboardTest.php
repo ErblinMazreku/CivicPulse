@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\ReportCategory;
 use App\Enums\ReportStatus;
 use App\Enums\UserRole;
 use App\Models\Municipality;
@@ -21,10 +22,12 @@ class MunicipalityDashboardTest extends TestCase
         $admin = $this->createMunicipalityAdmin($municipality);
         $ownReport = Report::factory()->create([
             'title' => 'Report for my municipality',
+            'category' => ReportCategory::Pothole,
             'municipality_id' => $municipality->id,
         ]);
         Report::factory()->create([
             'title' => 'Report for another municipality',
+            'category' => ReportCategory::TrafficSafety,
             'municipality_id' => $otherMunicipality->id,
         ]);
         Report::factory()->create([
@@ -36,6 +39,9 @@ class MunicipalityDashboardTest extends TestCase
             ->get(route('municipality.dashboard'))
             ->assertOk()
             ->assertSee($ownReport->title)
+            ->assertSee(__('municipality.dashboard.categories_title'))
+            ->assertSee(ReportCategory::Pothole->label())
+            ->assertDontSee(ReportCategory::TrafficSafety->label())
             ->assertDontSee('Report for another municipality')
             ->assertDontSee('Unassigned report');
     }

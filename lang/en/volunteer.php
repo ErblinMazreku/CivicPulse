@@ -144,6 +144,10 @@ return [
         'created_at' => 'Created',
         'linked_report' => 'Linked report',
         'no_linked_report' => 'No citizen report is linked.',
+        'validation' => [
+            'municipality_not_served' => 'The campaign must be in a municipality served by the organization.',
+            'report_municipality_mismatch' => 'The report must belong to the selected municipality.',
+        ],
     ],
     'task_management' => [
         'new_title' => 'Add task',

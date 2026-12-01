@@ -49,6 +49,7 @@ return [
         'members' => 'Active members',
         'volunteers' => 'Active volunteers',
         'service_areas' => 'Municipalities served',
+        'pending_members' => 'Pending applications',
         'profile' => 'Edit profile',
         'manage_members' => 'Manage members',
         'campaigns' => 'Campaigns and tasks',

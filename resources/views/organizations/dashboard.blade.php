@@ -17,18 +17,22 @@
             </div>
         </div>
 
-        <section class="mt-7 grid gap-4 sm:grid-cols-3" aria-label="{{ __('organizations.dashboard.title') }}">
+        <section class="cp-stagger mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="{{ __('organizations.dashboard.title') }}">
             <article class="rounded-3xl border border-[#e1e7df] bg-white p-6 shadow-sm">
                 <p class="text-sm font-medium text-[#718078]">{{ __('organizations.dashboard.members') }}</p>
-                <p class="mt-3 text-3xl font-semibold tracking-tight text-[#173c35]">{{ number_format($organization->active_members_count) }}</p>
+                <p class="mt-3 text-3xl font-semibold tracking-tight text-[#173c35]" data-count-up="{{ $organization->active_members_count }}">{{ number_format($organization->active_members_count) }}</p>
             </article>
             <article class="rounded-3xl border border-[#e1e7df] bg-white p-6 shadow-sm">
                 <p class="text-sm font-medium text-[#718078]">{{ __('organizations.dashboard.volunteers') }}</p>
-                <p class="mt-3 text-3xl font-semibold tracking-tight text-[#173c35]">{{ number_format($organization->active_volunteers_count) }}</p>
+                <p class="mt-3 text-3xl font-semibold tracking-tight text-[#173c35]" data-count-up="{{ $organization->active_volunteers_count }}">{{ number_format($organization->active_volunteers_count) }}</p>
             </article>
             <article class="rounded-3xl border border-[#e1e7df] bg-white p-6 shadow-sm">
                 <p class="text-sm font-medium text-[#718078]">{{ __('organizations.dashboard.service_areas') }}</p>
-                <p class="mt-3 text-3xl font-semibold tracking-tight text-[#173c35]">{{ number_format($organization->municipalities->count()) }}</p>
+                <p class="mt-3 text-3xl font-semibold tracking-tight text-[#173c35]" data-count-up="{{ $organization->municipalities->count() }}">{{ number_format($organization->municipalities->count()) }}</p>
+            </article>
+            <article class="rounded-3xl border border-[#e1e7df] bg-white p-6 shadow-sm">
+                <p class="text-sm font-medium text-[#718078]">{{ __('organizations.dashboard.pending_members') }}</p>
+                <p class="mt-3 text-3xl font-semibold tracking-tight text-[#173c35]" data-count-up="{{ $organization->pending_members_count }}">{{ number_format($organization->pending_members_count) }}</p>
             </article>
         </section>
 
@@ -36,7 +40,7 @@
             <h2 class="text-xl font-semibold text-[#23463b]">{{ __('organizations.application.service_areas') }}</h2>
             <div class="mt-4 flex flex-wrap gap-2">
                 @forelse ($organization->municipalities as $municipality)
-                    <span class="rounded-full bg-[#edf4eb] px-3 py-1.5 text-sm font-medium text-[#355b4c]">{{ $municipality->name }}</span>
+                    <span class="rounded-full bg-[#edf4eb] px-3 py-1.5 text-sm font-medium text-[#355b4c]">{{ $municipality->localizedName() }}</span>
                 @empty
                     <p class="text-sm text-[#718078]">—</p>
                 @endforelse

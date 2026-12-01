@@ -20,6 +20,18 @@
                 <input class="w-full rounded-2xl border border-[#d7e0d7] bg-[#fbfcfa] px-4 py-3.5 text-[#172a27] outline-none transition focus:border-[#4c8069] focus:ring-2 focus:ring-[#4c8069]/20" id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="username" maxlength="255" required>
             </div>
             <div>
+                <label class="mb-2 block text-sm font-semibold text-[#35564a]" for="municipality_id">{{ __('auth.register.municipality') }}</label>
+                <select class="w-full rounded-2xl border border-[#d7e0d7] bg-[#fbfcfa] px-4 py-3.5 text-[#172a27] outline-none transition focus:border-[#4c8069] focus:ring-2 focus:ring-[#4c8069]/20" id="municipality_id" name="municipality_id">
+                    <option value="">{{ __('auth.register.municipality_optional') }}</option>
+                    @foreach ($municipalities as $municipality)
+                        <option value="{{ $municipality->id }}" @selected((string) old('municipality_id') === (string) $municipality->id)>{{ $municipality->localizedName() }}</option>
+                    @endforeach
+                </select>
+                @error('municipality_id')
+                    <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
+                @enderror
+            </div>
+            <div>
                 <label class="mb-2 block text-sm font-semibold text-[#35564a]" for="password">{{ __('auth.register.password') }}</label>
                 <input class="w-full rounded-2xl border border-[#d7e0d7] bg-[#fbfcfa] px-4 py-3.5 text-[#172a27] outline-none transition focus:border-[#4c8069] focus:ring-2 focus:ring-[#4c8069]/20" id="password" name="password" type="password" autocomplete="new-password" minlength="12" required>
             </div>

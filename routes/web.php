@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\Admin\AuditLogController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Municipality\DashboardController as MunicipalityDashboardController;
 use App\Http\Controllers\Municipality\ReportController as MunicipalityReportController;
 use App\Http\Controllers\Organization\ApplicationController as OrganizationApplicationController;
@@ -32,6 +34,11 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('home');
 })->name('home');
+
+Route::view('/about', 'about')->name('about');
+Route::view('/how-it-works', 'how-it-works')->name('how-it-works');
+
+Route::post('/locale', LocaleController::class)->name('locale.update');
 
 Route::get('/raportet', [ReportController::class, 'index'])->name('reports.index');
 Route::get('/raporto', [ReportController::class, 'create'])->name('reports.create');

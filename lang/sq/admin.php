@@ -16,6 +16,8 @@ return [
         'title' => 'Paneli i administrimit',
         'intro' => 'Një pamje e përmbledhur e aktivitetit real të CivicPulse.',
         'total_users' => 'Përdorues gjithsej',
+        'total_organizations' => 'Organizata',
+        'pending_applications' => 'Aplikime në pritje',
         'active_volunteers' => 'Vullnetarë aktivë',
         'total_reports' => 'Raportime gjithsej',
         'open_reports' => 'Raportime të hapura',

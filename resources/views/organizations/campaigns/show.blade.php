@@ -7,7 +7,7 @@
         <a href="{{ route('organizations.campaigns.index', $organization) }}" class="text-sm font-semibold text-[#3d755e] hover:text-[#17483d]">&larr; {{ __('volunteer.campaigns.back') }}</a>
         <div class="mt-3 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-[#6c9b7b]">{{ $campaign->category->label() }} · {{ $campaign->municipality->name }}</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#6c9b7b]">{{ $campaign->category->label() }} · {{ $campaign->municipality->localizedName() }}</p>
                 <h1 class="mt-2 text-3xl font-semibold tracking-tight text-[#173c35]">{{ $campaign->title }}</h1>
                 <p class="mt-3 max-w-3xl whitespace-pre-line leading-7 text-[#66756e]">{{ $campaign->description }}</p>
             </div>

@@ -77,7 +77,7 @@
                                 <select id="municipality-{{ $report->id }}" name="municipality_id" class="min-w-44 rounded-xl border-[#dce4da] text-sm focus:border-[#4c8069] focus:ring-[#4c8069]">
                                     <option value="">{{ __('admin.municipalities.unassigned') }}</option>
                                     @foreach ($municipalities as $municipality)
-                                        <option value="{{ $municipality->id }}" @selected((int) $report->municipality_id === $municipality->id)>{{ $municipality->name }}</option>
+                                        <option value="{{ $municipality->id }}" @selected((int) $report->municipality_id === $municipality->id)>{{ $municipality->localizedName() }}</option>
                                     @endforeach
                                 </select>
                                 <label class="sr-only" for="status-{{ $report->id }}">{{ __('admin.reports.status') }}</label>

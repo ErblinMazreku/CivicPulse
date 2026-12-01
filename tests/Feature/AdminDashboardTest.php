@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Enums\OrganizationStatus;
 use App\Enums\ReportStatus;
 use App\Enums\UserRole;
 use App\Enums\VolunteerProfileStatus;
+use App\Models\Organization;
 use App\Models\Report;
 use App\Models\User;
 use App\Models\VolunteerProfile;
@@ -18,6 +20,13 @@ class AdminDashboardTest extends TestCase
     public function test_super_admin_sees_statistics_from_existing_records(): void
     {
         $admin = $this->createSuperAdmin();
+        Organization::factory()->create([
+            'applicant_id' => $admin->id,
+        ]);
+        Organization::factory()->create([
+            'applicant_id' => $admin->id,
+            'status' => OrganizationStatus::Verified,
+        ]);
         $volunteer = User::factory()->create();
         $volunteer->forceFill(['role' => UserRole::Volunteer])->save();
         VolunteerProfile::factory()->for($volunteer)->create([
@@ -41,6 +50,8 @@ class AdminDashboardTest extends TestCase
         $response->assertOk()
             ->assertViewHas('metrics', [
                 'users' => 5,
+                'organizations' => 2,
+                'pending_applications' => 1,
                 'volunteers' => 2,
                 'reports' => 2,
                 'open_reports' => 1,

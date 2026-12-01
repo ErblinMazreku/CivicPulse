@@ -37,7 +37,7 @@
                     <select name="municipality_id" required @disabled($municipalities->isEmpty()) class="rounded-xl border-[#dce4da] text-sm focus:border-[#4c8069] focus:ring-[#4c8069] disabled:bg-[#f3f5f1]">
                         <option value="">{{ __('volunteer.campaigns.select_municipality') }}</option>
                         @foreach ($municipalities as $municipality)
-                            <option value="{{ $municipality->id }}" @selected((string) old('municipality_id') === (string) $municipality->id)>{{ $municipality->name }}</option>
+                            <option value="{{ $municipality->id }}" @selected((string) old('municipality_id') === (string) $municipality->id)>{{ $municipality->localizedName() }}</option>
                         @endforeach
                     </select>
                 </label>
@@ -47,7 +47,7 @@
                 <select name="report_id" class="rounded-xl border-[#dce4da] text-sm focus:border-[#4c8069] focus:ring-[#4c8069]">
                     <option value="">{{ __('volunteer.campaigns.no_report') }}</option>
                     @foreach ($reports as $report)
-                        <option value="{{ $report->id }}" @selected((string) old('report_id') === (string) $report->id)>{{ $report->title }} — {{ $report->municipality?->name ?? '—' }}</option>
+                        <option value="{{ $report->id }}" @selected((string) old('report_id') === (string) $report->id)>{{ $report->title }} — {{ $report->municipality?->localizedName() ?? '—' }}</option>
                     @endforeach
                 </select>
             </label>

@@ -20,7 +20,7 @@
                         <div>
                             <p class="text-xs font-semibold uppercase tracking-wide text-[#6c9b7b]">{{ $campaign->category->label() }}</p>
                             <h2 class="mt-2 text-xl font-semibold text-[#23463b]">{{ $campaign->title }}</h2>
-                            <p class="mt-2 text-sm leading-6 text-[#66756e]">{{ $campaign->municipality->name }}@if ($campaign->report) · {{ $campaign->report->title }}@endif</p>
+                            <p class="mt-2 text-sm leading-6 text-[#66756e]">{{ $campaign->municipality->localizedName() }}@if ($campaign->report) · {{ $campaign->report->title }}@endif</p>
                         </div>
                         <div class="flex items-center gap-3">
                             <span class="rounded-full bg-[#edf4eb] px-3 py-1.5 text-sm font-medium text-[#355b4c]">{{ $campaign->tasks_count }} {{ __('volunteer.campaigns.task_count') }}</span>

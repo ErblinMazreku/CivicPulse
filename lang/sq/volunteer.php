@@ -144,6 +144,10 @@ return [
         'created_at' => 'Krijuar më',
         'linked_report' => 'Raport i lidhur',
         'no_linked_report' => 'Nuk është lidhur raport qytetar.',
+        'validation' => [
+            'municipality_not_served' => 'Fushata duhet të jetë në një komunë të shërbimit të organizatës.',
+            'report_municipality_mismatch' => 'Raporti duhet t’i përkasë komunës së zgjedhur.',
+        ],
     ],
     'task_management' => [
         'new_title' => 'Shto detyrë',

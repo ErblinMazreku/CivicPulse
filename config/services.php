@@ -40,4 +40,9 @@ return [
         'password' => env('CIVICPULSE_SUPERADMIN_PASSWORD'),
     ],
 
+    'civicpulse_demo_admin' => [
+        'email' => env('CIVICPULSE_DEMO_ADMIN_EMAIL'),
+        'password' => env('CIVICPULSE_DEMO_ADMIN_PASSWORD'),
+    ],
+
 ];

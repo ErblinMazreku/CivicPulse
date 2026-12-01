@@ -16,6 +16,8 @@ return [
         'title' => 'Administration dashboard',
         'intro' => 'A summary of real activity across CivicPulse.',
         'total_users' => 'Total users',
+        'total_organizations' => 'Organizations',
+        'pending_applications' => 'Pending applications',
         'active_volunteers' => 'Active volunteers',
         'total_reports' => 'Total reports',
         'open_reports' => 'Open reports',

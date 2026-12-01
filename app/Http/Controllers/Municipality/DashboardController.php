@@ -35,6 +35,21 @@ class DashboardController extends Controller
             'resolved_reports' => (clone $reportsQuery)->where('status', ReportStatus::Resolved)->count(),
         ];
 
+        $reportCategories = (clone $reportsQuery)
+            ->selectRaw('category, COUNT(*) as total')
+            ->groupBy('category')
+            ->orderByDesc('total')
+            ->orderBy('category')
+            ->get()
+            ->map(fn (object $category): array => [
+                'label' => $category->category->label(),
+                'total' => (int) $category->total,
+            ]);
+        $maximumCategoryCount = max(1, (int) $reportCategories->max('total'));
+        $reportCategories = $reportCategories->map(fn (array $category): array => [
+            ...$category,
+            'percentage' => (int) round($category['total'] / $maximumCategoryCount * 100),
+        ]);
         $reports = (clone $reportsQuery)
             ->select(['id', 'category', 'title', 'address', 'status', 'priority', 'created_at'])
             ->latest('created_at')
@@ -44,6 +59,7 @@ class DashboardController extends Controller
         return view('municipality.dashboard', [
             'municipality' => $municipality,
             'metrics' => $metrics,
+            'reportCategories' => $reportCategories,
             'reports' => $reports,
             'statuses' => ReportStatus::cases(),
         ]);

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="sq">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="{{ __('Raporto një problem në komunitetin tënd me CivicPulse.') }}">
-        <title>{{ __('Raporto një problem — CivicPulse') }}</title>
+        <meta name="description" content="{{ __('reports.page.create_meta') }}">
+        <title>{{ __('reports.page.create_title') }}</title>
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
 
         @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
@@ -12,28 +12,24 @@
         @endif
     </head>
     <body class="min-h-screen bg-[#f6f7f2] font-sans text-[#172a27] antialiased">
-        <header class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-6 lg:px-10">
-            <a href="{{ route('home') }}" class="text-xl font-semibold tracking-tight text-[#173c35]">CivicPulse</a>
-            <nav class="flex items-center gap-5 text-sm font-medium text-[#52635d]" aria-label="{{ __('Navigimi kryesor') }}">
-                <a class="transition hover:text-[#17483d]" href="{{ route('reports.index') }}">{{ __('Raportimet') }}</a>
-                <a class="transition hover:text-[#17483d]" href="{{ route('home') }}">{{ __('Faqja kryesore') }}</a>
-            </nav>
-        </header>
+        <x-global-feedback />
 
-        <main class="mx-auto max-w-3xl px-6 pb-20 pt-8 lg:px-10">
-            <a href="{{ route('reports.index') }}" class="text-sm font-semibold text-[#4c8069] hover:text-[#17483d]">← {{ __('Kthehu te raportimet') }}</a>
-            <div class="mt-6 rounded-[2rem] border border-[#e1e7df] bg-white p-6 shadow-sm sm:p-10">
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#6c9b7b]">{{ __('Raportim qytetar') }}</p>
-                <h1 class="mt-3 text-3xl font-semibold tracking-tight text-[#173c35] sm:text-4xl">{{ __('Ndihmo ta bëjmë qytetin më të mirë.') }}</h1>
-                <p class="mt-4 leading-7 text-[#66756e]">{{ __('Përshkruaj problemin dhe vendndodhjen. Raportimi do të jetë i dukshëm për komunitetin.') }}</p>
+        <x-public-navigation />
+
+        <main class="cp-page-enter mx-auto max-w-3xl px-6 pb-28 pt-8 xl:px-10 xl:pb-20">
+            <a href="{{ route('reports.index') }}" class="text-sm font-semibold text-[#4c8069] hover:text-[#17483d]">← {{ __('reports.page.back_to_reports') }}</a>
+            <div class="cp-tilt mt-6 rounded-[2rem] border border-[#e1e7df] bg-white p-6 shadow-sm sm:p-10">
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#6c9b7b]">{{ __('reports.form.citizen_label') }}</p>
+                <h1 class="mt-3 text-3xl font-semibold tracking-tight text-[#173c35] sm:text-4xl">{{ __('reports.form.create_heading') }}</h1>
+                <p class="mt-4 leading-7 text-[#66756e]">{{ __('reports.form.create_intro') }}</p>
 
                 <form method="POST" action="{{ route('reports.store') }}" class="mt-8 space-y-6">
                     @csrf
 
                     <div>
-                        <label for="category" class="mb-2 block text-sm font-semibold text-[#35564a]">{{ __('Kategoria') }}</label>
+                        <label for="category" class="mb-2 block text-sm font-semibold text-[#35564a]">{{ __('reports.form.category') }}</label>
                         <select id="category" name="category" required class="w-full rounded-xl border border-[#d6dfd7] bg-white px-4 py-3 text-[#243d34] outline-none transition focus:border-[#6c9b7b] focus:ring-2 focus:ring-[#6c9b7b]/20">
-                            <option value="">{{ __('Zgjidh kategorinë') }}</option>
+                            <option value="">{{ __('reports.form.select_category') }}</option>
                             @foreach ($categories as $category)
                                 <option value="{{ $category->value }}" @selected(old('category') === $category->value)>{{ $category->label() }}</option>
                             @endforeach
@@ -44,48 +40,61 @@
                     </div>
 
                     <div>
-                        <label for="title" class="mb-2 block text-sm font-semibold text-[#35564a]">{{ __('Titulli') }}</label>
-                        <input id="title" name="title" type="text" value="{{ old('title') }}" maxlength="180" required class="w-full rounded-xl border border-[#d6dfd7] bg-white px-4 py-3 text-[#243d34] outline-none transition placeholder:text-[#97a39c] focus:border-[#6c9b7b] focus:ring-2 focus:ring-[#6c9b7b]/20" placeholder="{{ __('Për shembull: Ndriçimi i rrugës nuk punon') }}">
+                        <label for="title" class="mb-2 block text-sm font-semibold text-[#35564a]">{{ __('reports.form.title') }}</label>
+                        <input id="title" name="title" type="text" value="{{ old('title') }}" maxlength="180" required class="w-full rounded-xl border border-[#d6dfd7] bg-white px-4 py-3 text-[#243d34] outline-none transition placeholder:text-[#97a39c] focus:border-[#6c9b7b] focus:ring-2 focus:ring-[#6c9b7b]/20" placeholder="{{ __('reports.form.title_placeholder') }}">
                         @error('title')
                             <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label for="description" class="mb-2 block text-sm font-semibold text-[#35564a]">{{ __('Përshkrimi') }}</label>
-                        <textarea id="description" name="description" rows="5" minlength="20" maxlength="5000" required class="w-full rounded-xl border border-[#d6dfd7] bg-white px-4 py-3 text-[#243d34] outline-none transition placeholder:text-[#97a39c] focus:border-[#6c9b7b] focus:ring-2 focus:ring-[#6c9b7b]/20" placeholder="{{ __('Çfarë ndodhi dhe si ndikon te komuniteti?') }}">{{ old('description') }}</textarea>
+                        <label for="description" class="mb-2 block text-sm font-semibold text-[#35564a]">{{ __('reports.form.description') }}</label>
+                        <textarea id="description" name="description" rows="5" minlength="20" maxlength="5000" required class="w-full rounded-xl border border-[#d6dfd7] bg-white px-4 py-3 text-[#243d34] outline-none transition placeholder:text-[#97a39c] focus:border-[#6c9b7b] focus:ring-2 focus:ring-[#6c9b7b]/20" placeholder="{{ __('reports.form.description_placeholder') }}">{{ old('description') }}</textarea>
                         @error('description')
                             <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label for="address" class="mb-2 block text-sm font-semibold text-[#35564a]">{{ __('Vendndodhja') }}</label>
-                        <input id="address" name="address" type="text" value="{{ old('address') }}" maxlength="255" required class="w-full rounded-xl border border-[#d6dfd7] bg-white px-4 py-3 text-[#243d34] outline-none transition placeholder:text-[#97a39c] focus:border-[#6c9b7b] focus:ring-2 focus:ring-[#6c9b7b]/20" placeholder="{{ __('Adresa, lagjja ose një pikë e njohur') }}">
+                        <label for="address" class="mb-2 block text-sm font-semibold text-[#35564a]">{{ __('reports.form.address') }}</label>
+                        <input id="address" name="address" type="text" value="{{ old('address') }}" maxlength="255" required class="w-full rounded-xl border border-[#d6dfd7] bg-white px-4 py-3 text-[#243d34] outline-none transition placeholder:text-[#97a39c] focus:border-[#6c9b7b] focus:ring-2 focus:ring-[#6c9b7b]/20" placeholder="{{ __('reports.form.address_placeholder') }}">
                         @error('address')
                             <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
                         @enderror
                     </div>
 
+                    <div>
+                        <label for="municipality_id" class="mb-2 block text-sm font-semibold text-[#35564a]">{{ __('reports.form.municipality') }}</label>
+                        <select id="municipality_id" name="municipality_id" class="w-full rounded-xl border border-[#d6dfd7] bg-white px-4 py-3 text-[#243d34] outline-none transition focus:border-[#6c9b7b] focus:ring-2 focus:ring-[#6c9b7b]/20">
+                            <option value="">{{ __('reports.form.municipality_optional') }}</option>
+                            @foreach ($municipalities as $municipality)
+                                <option value="{{ $municipality->id }}" @selected((string) old('municipality_id') === (string) $municipality->id)>{{ $municipality->localizedName() }}</option>
+                            @endforeach
+                        </select>
+                        @error('municipality_id')
+                            <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
+                        @enderror
+                    </div>
+
                     <fieldset>
-                        <legend class="text-sm font-semibold text-[#35564a]">{{ __('Vendndodhja në hartë (opsionale)') }}</legend>
-                        <p class="mt-1 text-sm leading-6 text-[#718078]">{{ __('Kliko në hartë për ta shënuar rastin. Mund ta tërheqësh shenjuesin për ta rregulluar pikën.') }}</p>
-                        <p class="mt-2 text-xs leading-5 text-[#718078]">{{ __('Koordinatat do të shfaqen në hartën publike të raportimit.') }}</p>
+                        <legend class="text-sm font-semibold text-[#35564a]">{{ __('reports.form.map_optional') }}</legend>
+                        <p class="mt-1 text-sm leading-6 text-[#718078]">{{ __('reports.form.map_help') }}</p>
+                        <p class="mt-2 text-xs leading-5 text-[#718078]">{{ __('reports.form.map_public_note') }}</p>
                         <div class="mt-4 flex flex-wrap items-center gap-4">
-                            <button id="use-current-location" type="button" class="rounded-full border border-[#d6dfd7] px-4 py-2.5 text-sm font-semibold text-[#35564a] transition hover:bg-[#f3f6f1] focus:outline-none focus:ring-2 focus:ring-[#4c8069] focus:ring-offset-2">{{ __('Përdor vendndodhjen time') }}</button>
-                            <p id="report-map-status" role="status" aria-live="polite" class="text-sm text-[#52635d]">{{ __('Kliko në hartë ose vendos koordinatat më poshtë.') }}</p>
+                            <button id="use-current-location" type="button" class="rounded-full border border-[#d6dfd7] px-4 py-2.5 text-sm font-semibold text-[#35564a] transition hover:bg-[#f3f6f1] focus:outline-none focus:ring-2 focus:ring-[#4c8069] focus:ring-offset-2">{{ __('reports.form.use_current_location') }}</button>
+                            <p id="report-map-status" role="status" aria-live="polite" class="text-sm text-[#52635d]">{{ __('reports.form.map_status_default') }}</p>
                         </div>
-                        <div id="report-map" role="region" aria-label="{{ __('Harta për zgjedhjen e vendndodhjes së rastit') }}" class="z-0 mt-4 overflow-hidden rounded-2xl border border-[#d6dfd7]" style="height: 24rem"></div>
+                        <div id="report-map" role="region" aria-label="{{ __('reports.form.map_accessible_label') }}" class="z-0 mt-4 overflow-hidden rounded-2xl border border-[#d6dfd7]" style="height: 24rem"></div>
                         <div class="mt-3 grid gap-4 sm:grid-cols-2">
                             <div>
-                                <label for="latitude" class="mb-2 block text-sm text-[#52635d]">{{ __('Gjerësia gjeografike') }}</label>
+                                <label for="latitude" class="mb-2 block text-sm text-[#52635d]">{{ __('reports.form.latitude') }}</label>
                                 <input id="latitude" name="latitude" type="number" step="any" min="-90" max="90" value="{{ old('latitude') }}" class="w-full rounded-xl border border-[#d6dfd7] bg-white px-4 py-3 text-[#243d34] outline-none transition focus:border-[#6c9b7b] focus:ring-2 focus:ring-[#6c9b7b]/20">
                                 @error('latitude')
                                     <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
                                 @enderror
                             </div>
                             <div>
-                                <label for="longitude" class="mb-2 block text-sm text-[#52635d]">{{ __('Gjatësia gjeografike') }}</label>
+                                <label for="longitude" class="mb-2 block text-sm text-[#52635d]">{{ __('reports.form.longitude') }}</label>
                                 <input id="longitude" name="longitude" type="number" step="any" min="-180" max="180" value="{{ old('longitude') }}" class="w-full rounded-xl border border-[#d6dfd7] bg-white px-4 py-3 text-[#243d34] outline-none transition focus:border-[#6c9b7b] focus:ring-2 focus:ring-[#6c9b7b]/20">
                                 @error('longitude')
                                     <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
@@ -95,8 +104,8 @@
                     </fieldset>
 
                     <div class="flex flex-col-reverse gap-3 border-t border-[#e8ece6] pt-6 sm:flex-row sm:items-center sm:justify-between">
-                        <a href="{{ route('reports.index') }}" class="rounded-full px-5 py-3 text-center text-sm font-semibold text-[#52635d] transition hover:bg-[#f3f6f1]">{{ __('Anulo') }}</a>
-                        <button type="submit" class="rounded-full bg-[#17483d] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#10392f] focus:outline-none focus:ring-2 focus:ring-[#4c8069] focus:ring-offset-2">{{ __('Dërgo raportimin') }}</button>
+                        <a href="{{ route('reports.index') }}" class="rounded-full px-5 py-3 text-center text-sm font-semibold text-[#52635d] transition hover:bg-[#f3f6f1]">{{ __('reports.form.cancel') }}</a>
+                        <button type="submit" class="rounded-full bg-[#17483d] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#10392f] focus:outline-none focus:ring-2 focus:ring-[#4c8069] focus:ring-offset-2">{{ __('reports.form.submit') }}</button>
                     </div>
                 </form>
             </div>
@@ -109,9 +118,10 @@
                 const longitudeInput = document.getElementById('longitude');
                 const status = document.getElementById('report-map-status');
                 const locationButton = document.getElementById('use-current-location');
+                const mapMessages = @js(__('reports.map'));
 
                 if (!window.L) {
-                    status.textContent = 'Harta nuk u ngarkua. Mund t’i shkruash koordinatat manualisht.';
+                    status.textContent = mapMessages.map_unavailable;
                     locationButton.disabled = true;
 
                     return;
@@ -129,7 +139,7 @@
 
                 tileLayer.on('tileerror', () => {
                     if (!tileErrorShown) {
-                        status.textContent = 'Hartat bazë nuk u ngarkuan. Mund ta vendosësh pikën në hartë ose t’i shkruash koordinatat manualisht.';
+                        status.textContent = mapMessages.tiles_unavailable;
                         tileErrorShown = true;
                     }
                 });
@@ -144,7 +154,9 @@
                 );
 
                 const setStatusForCoordinates = (latitude, longitude) => {
-                    status.textContent = `Pika u vendos: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}.`;
+                    status.textContent = mapMessages.point_set
+                        .replace(':latitude', latitude.toFixed(6))
+                        .replace(':longitude', longitude.toFixed(6));
                 };
 
                 const placeMarker = (latitude, longitude) => {
@@ -186,7 +198,7 @@
                             marker = null;
                         }
 
-                        status.textContent = 'Kliko në hartë ose vendos koordinatat më poshtë.';
+                        status.textContent = mapMessages.click_or_enter;
 
                         return;
                     }
@@ -195,13 +207,13 @@
                     const longitude = Number(longitudeValue);
 
                     if (latitudeValue === '' || longitudeValue === '') {
-                        status.textContent = 'Plotëso të dy koordinatat ose kliko në hartë.';
+                        status.textContent = mapMessages.both_coordinates;
 
                         return;
                     }
 
                     if (!areCoordinatesValid(latitude, longitude)) {
-                        status.textContent = 'Koordinatat duhet të jenë brenda kufijve gjeografikë.';
+                        status.textContent = mapMessages.coordinates_out_of_bounds;
 
                         return;
                     }
@@ -218,29 +230,31 @@
 
                 locationButton.addEventListener('click', () => {
                     if (!navigator.geolocation) {
-                        status.textContent = 'Shfletuesi nuk e mbështet gjetjen automatike të vendndodhjes.';
+                        status.textContent = mapMessages.geolocation_unsupported;
 
                         return;
                     }
 
-                    status.textContent = 'Duke kërkuar vendndodhjen...';
+                    status.textContent = mapMessages.finding_location;
                     navigator.geolocation.getCurrentPosition(
                         (position) => {
                             setCoordinates(position.coords.latitude, position.coords.longitude);
                         },
                         (error) => {
                             const messages = {
-                                1: 'Qasja te vendndodhja u refuzua. Mund ta zgjedhësh pikën në hartë.',
-                                2: 'Vendndodhja nuk mund të përcaktohet. Mund ta zgjedhësh pikën në hartë.',
-                                3: 'Kërkimi i vendndodhjes zgjati shumë. Provo përsëri ose zgjidhe pikën në hartë.',
+                                1: mapMessages.location_denied,
+                                2: mapMessages.location_unavailable,
+                                3: mapMessages.location_timeout,
                             };
 
-                            status.textContent = messages[error.code] ?? 'Vendndodhja nuk mund të përcaktohet. Mund ta zgjedhësh pikën në hartë.';
+                            status.textContent = messages[error.code] ?? mapMessages.location_unknown;
                         },
                         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
                     );
                 });
             });
         </script>
+        <x-site-footer />
+        <x-mobile-navigation-dock />
     </body>
 </html>

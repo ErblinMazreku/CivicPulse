@@ -19,7 +19,7 @@
                     <article class="rounded-3xl border border-[#e1e7df] bg-white p-6 shadow-sm">
                         <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wide text-[#6c9b7b]">{{ $assignment->task->campaign->organization->name }} · {{ $assignment->task->campaign->municipality->name }}</p>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-[#6c9b7b]">{{ $assignment->task->campaign->organization->name }} · {{ $assignment->task->campaign->municipality->localizedName() }}</p>
                                 <h2 class="mt-2 text-xl font-semibold text-[#23463b]">{{ $assignment->task->title }}</h2>
                                 <p class="mt-1 text-sm font-medium text-[#52635d]">{{ $assignment->task->campaign->title }}</p>
                                 <p class="mt-3 text-sm text-[#718078]">

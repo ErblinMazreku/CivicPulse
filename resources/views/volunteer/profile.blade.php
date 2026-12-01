@@ -91,7 +91,7 @@
                             @foreach ($municipalities as $municipality)
                                 <label class="flex items-center gap-3 rounded-xl border border-[#edf0eb] px-4 py-3 text-sm text-[#52635d]">
                                     <input type="checkbox" name="municipality_ids[]" value="{{ $municipality->id }}" @checked(in_array($municipality->id, $selectedMunicipalityIds, true)) class="rounded border-[#b8c8b7] text-[#315d41] focus:ring-[#4c8069]">
-                                    <span>{{ $municipality->name }}</span>
+                                    <span>{{ $municipality->localizedName() }}</span>
                                 </label>
                             @endforeach
                         </div>

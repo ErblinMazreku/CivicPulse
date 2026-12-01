@@ -11,13 +11,17 @@
         @endif
     </head>
     <body class="min-h-screen bg-[#f6f7f2] font-sans text-[#172a27] antialiased">
+        <x-global-feedback />
+
         <header class="border-b border-[#e1e7df] bg-white">
-            <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-5 lg:px-10">
+            <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 sm:gap-5 sm:px-6 xl:px-10">
                 <a href="{{ route('admin.dashboard') }}" class="text-xl font-semibold tracking-tight text-[#173c35]" aria-label="CivicPulse">
                     Civic<span class="text-[#4c8069]">Pulse</span>
                     <span class="ml-2 text-sm font-medium text-[#718078]">{{ __('admin.title') }}</span>
                 </a>
                 <div class="flex items-center gap-4 text-sm">
+                    <x-language-switcher />
+                    <x-theme-toggle />
                     <span class="hidden font-medium text-[#52635d] sm:inline">{{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
@@ -29,43 +33,40 @@
             </div>
         </header>
 
-        <div class="mx-auto grid max-w-7xl gap-8 px-6 py-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:px-10">
-            <aside class="h-fit rounded-3xl border border-[#e1e7df] bg-white p-4 shadow-sm">
-                <nav class="flex flex-wrap gap-2 lg:flex-col" aria-label="{{ __('admin.title') }}">
-                    <a href="{{ route('admin.dashboard') }}" class="rounded-2xl px-4 py-3 text-sm font-semibold text-[#355b4c] transition hover:bg-[#edf4eb]">
-                        {{ __('admin.navigation.dashboard') }}
-                    </a>
-                    <a href="{{ route('admin.users.index') }}" class="rounded-2xl px-4 py-3 text-sm font-semibold text-[#355b4c] transition hover:bg-[#edf4eb]">
-                        {{ __('admin.navigation.users') }}
-                    </a>
-                    <a href="{{ route('admin.municipalities.index') }}" class="rounded-2xl px-4 py-3 text-sm font-semibold text-[#355b4c] transition hover:bg-[#edf4eb]">
-                        {{ __('admin.navigation.municipalities') }}
-                    </a>
-                    <a href="{{ route('admin.organizations.index') }}" class="rounded-2xl px-4 py-3 text-sm font-semibold text-[#355b4c] transition hover:bg-[#edf4eb]">
-                        {{ __('admin.navigation.organizations') }}
-                    </a>
-                    <a href="{{ route('admin.volunteers.index') }}" class="rounded-2xl px-4 py-3 text-sm font-semibold text-[#355b4c] transition hover:bg-[#edf4eb]">
-                        {{ __('admin.navigation.volunteers') }}
-                    </a>
-                    <a href="{{ route('admin.reports.index') }}" class="rounded-2xl px-4 py-3 text-sm font-semibold text-[#355b4c] transition hover:bg-[#edf4eb]">
-                        {{ __('admin.navigation.reports') }}
-                    </a>
-                    <a href="{{ route('admin.audit-logs.index') }}" class="rounded-2xl px-4 py-3 text-sm font-semibold text-[#355b4c] transition hover:bg-[#edf4eb]">
-                        {{ __('admin.navigation.audit') }}
-                    </a>
-                    <a href="{{ route('home') }}" class="rounded-2xl px-4 py-3 text-sm font-semibold text-[#718078] transition hover:bg-[#f3f6f1]">
-                        {{ __('admin.navigation.home') }}
-                    </a>
+        <div class="cp-admin-layout-grid mx-auto grid max-w-7xl gap-8 px-6 py-8 pb-28 xl:grid-cols-[15rem_minmax(0,1fr)] xl:px-10 xl:pb-8">
+            <aside id="admin-navigation" class="hidden h-fit rounded-3xl border border-[#e1e7df] bg-white p-4 shadow-sm xl:block">
+                <nav class="flex flex-wrap gap-2 xl:flex-col" aria-label="{{ __('admin.title') }}">
+                    @php
+                        $navigationItems = [
+                            ['route' => 'admin.dashboard', 'active' => 'admin.dashboard', 'label' => __('admin.navigation.dashboard')],
+                            ['route' => 'admin.users.index', 'active' => 'admin.users.*', 'label' => __('admin.navigation.users')],
+                            ['route' => 'admin.municipalities.index', 'active' => 'admin.municipalities.*', 'label' => __('admin.navigation.municipalities')],
+                            ['route' => 'admin.organizations.index', 'active' => 'admin.organizations.*', 'label' => __('admin.navigation.organizations')],
+                            ['route' => 'admin.volunteers.index', 'active' => 'admin.volunteers.*', 'label' => __('admin.navigation.volunteers')],
+                            ['route' => 'admin.reports.index', 'active' => 'admin.reports.*', 'label' => __('admin.navigation.reports')],
+                            ['route' => 'admin.audit-logs.index', 'active' => 'admin.audit-logs.*', 'label' => __('admin.navigation.audit')],
+                            ['route' => 'home', 'active' => 'home', 'label' => __('admin.navigation.home')],
+                        ];
+                    @endphp
+
+                    @foreach ($navigationItems as $navigationItem)
+                        <a
+                            href="{{ route($navigationItem['route']) }}"
+                            @class([
+                                'rounded-2xl px-4 py-3 text-sm font-semibold transition',
+                                'bg-[#edf4eb] text-[#17483d]' => request()->routeIs($navigationItem['active']),
+                                'text-[#355b4c] hover:bg-[#edf4eb]' => ! request()->routeIs($navigationItem['active']) && $navigationItem['route'] !== 'home',
+                                'text-[#718078] hover:bg-[#f3f6f1]' => ! request()->routeIs($navigationItem['active']) && $navigationItem['route'] === 'home',
+                            ])
+                            @if (request()->routeIs($navigationItem['active'])) aria-current="page" @endif
+                        >
+                            {{ $navigationItem['label'] }}
+                        </a>
+                    @endforeach
                 </nav>
             </aside>
 
-            <main class="min-w-0">
-                @if (session('status'))
-                    <div class="mb-6 rounded-2xl border border-[#c9dfcb] bg-[#edf6ec] px-5 py-4 text-sm text-[#315d41]" role="status">
-                        {{ session('status') }}
-                    </div>
-                @endif
-
+            <main class="cp-page-enter min-w-0">
                 @if ($errors->any())
                     <div class="mb-6 rounded-2xl border border-[#e9c9c4] bg-[#fff3f1] px-5 py-4 text-sm text-[#8b3c32]" role="alert" aria-live="assertive">
                         <p class="font-semibold">{{ __('auth.errors_heading') }}</p>
@@ -80,5 +81,7 @@
                 @yield('content')
             </main>
         </div>
+        <x-site-footer />
+        <x-mobile-navigation-dock />
     </body>
 </html>
